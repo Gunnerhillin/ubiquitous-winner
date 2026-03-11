@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newby Buick GMC — Marketing Dashboard</title>
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__logo">N</div>
+      <div>
+        <div class="sidebar__title">Autopilot</div>
+        <div class="sidebar__subtitle">Newby Buick GMC</div>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a class="nav-item active" data-tab="dashboard"><span>📊</span> Dashboard</a>
+      <a class="nav-item" data-tab="leads"><span>🎯</span> Lead Finder</a>
+      <a class="nav-item" data-tab="inventory"><span>🚗</span> Inventory</a>
+      <a class="nav-item" data-tab="create"><span>✏️</span> Create Post</a>
+      <a class="nav-item" data-tab="content"><span>📝</span> Content Hub</a>
+      <a class="nav-item" data-tab="schedule"><span>📅</span> Schedule</a>
+      <a class="nav-item" data-tab="analytics"><span>📈</span> Analytics</a>
+      <a class="nav-item" data-tab="settings"><span>⚙️</span> Settings</a>
+    </nav>
+    <div class="sidebar__footer"><span class="sidebar__version">v3.0.0</span> · <a href="https://gunnerhillin.com" target="_blank" style="color:var(--muted);text-decoration:none;">gunnerhillin.com</a></div>
+  </aside>
+
+  <main class="main">
+    <!-- DASHBOARD -->
+    <section class="tab-content active" id="tab-dashboard">
+      <div class="page-header"><h1 class="page-header__title">Dashboard</h1><p class="page-header__desc">Your marketing command center</p></div>
+      <div class="kpi-grid" id="kpi-dash"></div>
+      <div class="card"><div class="card__header"><h2 class="card__title">Recent Activity</h2></div><div class="card__body" id="dash-activity"><div class="empty-state"><div class="empty-state__icon">🚀</div><div class="empty-state__text">Get started by scraping inventory from newbybuick.com!</div></div></div></div>
+      <div class="card"><div class="card__header"><h2 class="card__title">Upcoming Posts</h2><div class="card__actions"><button class="btn btn--sm" onclick="switchTab('create')">+ New Post</button></div></div><div class="card__body" id="dash-upcoming"><div class="empty-state"><div class="empty-state__icon">📅</div><div class="empty-state__text">No posts scheduled</div></div></div></div>
+    </section>
+
+    <!-- LEAD FINDER -->
+    <section class="tab-content" id="tab-leads">
+      <div class="page-header"><h1 class="page-header__title">Lead Finder</h1><p class="page-header__desc">Monitor Facebook groups for people looking for vehicles — find leads, respond fast</p></div>
+      <div class="kpi-grid" id="kpi-leads"></div>
+
+      <!-- How it works -->
+      <div class="card" style="border-color:rgba(59,130,246,.3);background:linear-gradient(135deg,rgba(59,130,246,.05),var(--card));">
+        <div class="card__header"><h2 class="card__title">How It Works</h2></div>
+        <div class="card__body" style="font-size:13px;color:var(--muted);line-height:1.7;">
+          <strong style="color:var(--text);">1.</strong> Open a Facebook group you're a member of<br>
+          <strong style="color:var(--text);">2.</strong> Click <strong style="color:var(--accent);">Scan This Group</strong> below — the extension reads visible posts for keyword matches<br>
+          <strong style="color:var(--text);">3.</strong> Matching leads appear here — pick a response template and copy it<br>
+          <strong style="color:var(--text);">4.</strong> Paste your response as a comment on the Facebook post<br><br>
+          <span style="color:var(--gold);">⚡ Tip:</span> Scroll down in the group to load more posts before scanning. You can also enable <strong style="color:var(--text);">Auto-Scan</strong> to re-scan every 30 seconds as you browse.
+        </div>
+      </div>
+
+      <!-- Scan Controls -->
+      <div class="card scrape-card"><div class="card__header"><h2 class="card__title">Scan Facebook Groups</h2><div class="card__actions"><span class="badge badge--green" id="scan-status" style="display:none">Scanning</span></div></div>
+        <div class="card__body">
+          <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Open a Facebook group tab, then click scan. The extension will search posts for your keywords.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <button class="btn btn--primary" id="btn-scan-group">🔍 Scan This Group</button>
+            <button class="btn btn--outline" id="btn-auto-scan">⚡ Start Auto-Scan (30s)</button>
+            <button class="btn btn--outline" id="btn-stop-scan" style="display:none">⏹ Stop Auto-Scan</button>
+          </div>
+          <div id="scan-result" style="font-size:12px;color:var(--muted);"></div>
+        </div>
+      </div>
+
+      <!-- Group Manager -->
+      <div class="card"><div class="card__header"><h2 class="card__title">Saved Groups</h2></div><div class="card__body">
+        <p style="color:var(--muted);font-size:12px;margin-bottom:12px;">Quick links to your favorite lead groups. One URL per line.</p>
+        <textarea class="form-input" id="lead-group-urls" placeholder="https://www.facebook.com/groups/...\nhttps://www.facebook.com/groups/..." style="min-height:100px;margin-bottom:12px;"></textarea>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <button class="btn btn--primary" id="btn-save-lead-groups">Save Groups</button>
+          <button class="btn btn--outline" id="btn-load-lead-groups">Reload</button>
+        </div>
+        <div id="lead-group-links" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </div></div>
+
+      <!-- Suggested Groups -->
+      <div class="card"><div class="card__header"><h2 class="card__title">Suggested Groups to Join</h2></div>
+        <div class="card__body" style="font-size:13px;color:var(--muted);line-height:1.8;">
+          Search Facebook for these types of groups and join them:<br>
+          <span style="color:var(--text);">• St. George Utah Buy Sell Trade</span><br>
+          <span style="color:var(--text);">• Southern Utah Cars & Trucks</span><br>
+          <span style="color:var(--text);">• Utah Truck Enthusiasts</span><br>
+          <span style="color:var(--text);">• St. George Marketplace / Community</span><br>
+          <span style="color:var(--text);">• Washington County Buy Sell Trade</span><br>
+          <span style="color:var(--text);">• Cedar City / Mesquite / Las Vegas vehicle groups</span>
+        </div>
+      </div>
+
+      <!-- Active Leads -->
+      <div class="card"><div class="card__header"><h2 class="card__title">Leads</h2><div class="card__actions">
+        <select class="form-input" id="lead-filter" style="width:auto;padding:4px 10px;font-size:11px;">
+          <option value="new">New</option>
+          <option value="all">All</option>
+          <option value="responded">Responded</option>
+          <option value="dismissed">Dismissed</option>
+        </select>
+        <button class="btn btn--sm btn--danger" id="btn-clear-dismissed">Clear Dismissed</button>
+      </div></div><div class="card__body" id="leads-list"><div class="empty-state"><div class="empty-state__icon">🎯</div><div class="empty-state__text">No leads yet — scan a Facebook group to find them</div></div></div></div>
+
+      <!-- Response Templates -->
+      <div class="card"><div class="card__header"><h2 class="card__title">Response Templates</h2></div><div class="card__body" id="response-templates"></div></div>
+
+      <!-- Keywords -->
+      <div class="card"><div class="card__header"><h2 class="card__title">Scan Keywords</h2><div class="card__actions"><button class="btn btn--sm" id="btn-reset-keywords">Reset Defaults</button></div></div>
+        <div class="card__body">
+          <p style="color:var(--muted);font-size:12px;margin-bottom:10px;">Posts containing any of these phrases will be flagged as leads:</p>
+          <textarea class="form-input" id="keywords-editor" style="min-height:120px;font-size:12px;line-height:1.8;" placeholder="One keyword or phrase per line..."></textarea>
+          <button class="btn btn--primary" id="btn-save-keywords" style="margin-top:10px;">Save Keywords</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="tab-content" id="tab-inventory">
+      <div class="page-header"><h1 class="page-header__title">Vehicle Inventory</h1><p class="page-header__desc">Scraped from newbybuick.com — click "Scrape for FB" button on the site, or add manually</p></div>
+      <div class="card scrape-card"><div class="card__header"><h2 class="card__title">Scrape from Website</h2></div><div class="card__body">
+        <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Navigate to your inventory page and click the red floating button, or open it now:</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn--primary" id="btn-open-new">Open New Inventory →</button>
+          <button class="btn btn--outline" id="btn-open-used">Open Pre-Owned →</button>
+        </div>
+      </div></div>
+      <div class="card"><div class="card__header"><h2 class="card__title">Add Manually</h2></div><div class="card__body">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Year</label><input class="form-input" id="m-year" type="number" placeholder="2026" min="1990" max="2030"></div>
+          <div class="form-group"><label class="form-label">Make</label><select class="form-input" id="m-make"><option>GMC</option><option>Buick</option><option>Chevrolet</option></select></div>
+          <div class="form-group"><label class="form-label">Model</label><input class="form-input" id="m-model" placeholder="Sierra 1500"></div>
+          <div class="form-group"><label class="form-label">Trim</label><input class="form-input" id="m-trim" placeholder="Denali, AT4, SLT..."></div>
+          <div class="form-group form-group--wide"><label class="form-label">Listing URL</label><input class="form-input" id="m-url" placeholder="https://www.newbybuick.com/new-..."></div>
+          <div class="form-group form-group--wide"><label class="form-label">Photo URL</label><input class="form-input" id="m-photo" placeholder="https://...jpg"></div>
+        </div>
+        <button class="btn btn--primary" id="btn-add-manual" style="margin-top:14px;">Add Vehicle</button>
+      </div></div>
+      <div class="card"><div class="card__header"><h2 class="card__title">Current Inventory</h2><div class="card__actions"><span class="badge" id="inv-count">0</span><button class="btn btn--sm btn--danger" id="btn-clear-inv">Clear All</button></div></div><div class="card__body" id="inv-list"><div class="empty-state"><div class="empty-state__icon">🚗</div><div class="empty-state__text">No vehicles yet</div></div></div></div>
+    </section>
+
+    <!-- CREATE POST -->
+    <section class="tab-content" id="tab-create">
+      <div class="page-header"><h1 class="page-header__title">Create Post</h1><p class="page-header__desc">AI-powered custom marketing copy for every vehicle</p></div>
+      <div class="create-layout">
+        <div class="card"><div class="card__header"><h2 class="card__title">Configure</h2></div><div class="card__body">
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Vehicle</label><select class="form-input" id="c-vehicle"><option value="">— Select from inventory —</option></select></div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Tone / Style</label>
+            <select class="form-input" id="c-tone">
+              <option value="luxury">✦ Luxury / Premium</option>
+              <option value="professional">◆ Professional / Feature-focused</option>
+              <option value="casual">💬 Casual / Conversational</option>
+              <option value="urgency">🏷️ Urgency / Weekend Deal</option>
+              <option value="family">👨‍👩‍👧‍👦 Family / Lifestyle</option>
+              <option value="rugged">🏔️ Rugged / Adventure</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:14px"><label class="form-label">Fallback Template <span style="color:var(--dim);font-weight:400;">(used if no API key)</span></label><select class="form-input" id="c-template"></select></div>
+          <button class="btn btn--primary btn--block" id="btn-generate">✨ Generate with AI</button>
+          <button class="btn btn--outline btn--block" id="btn-generate-template" style="margin-top:6px;">Use Template Instead</button>
+          <button class="btn btn--outline btn--block" id="btn-regenerate" style="margin-top:8px;display:none">🔄 Regenerate (new version)</button>
+          <div id="ai-status" style="margin-top:10px;font-size:11px;color:var(--dim);"></div>
+        </div></div>
+        <div class="card">
+          <div class="card__header"><h2 class="card__title">Preview</h2><div class="card__actions"><button class="btn btn--sm" id="btn-copy" disabled>Copy</button><button class="btn btn--sm" id="btn-paste-fb" disabled>Paste to FB</button></div></div>
+          <div class="card__body">
+            <div id="photo-strip" class="photo-strip" style="display:none;margin-bottom:14px;"></div>
+            <div class="post-preview" id="preview"><div class="empty-state"><div class="empty-state__icon">✏️</div><div class="empty-state__text">Select a vehicle and tone, then Generate</div></div></div>
+          </div>
+          <div class="card__footer" id="post-actions" style="display:none">
+            <div class="form-group"><label class="form-label">Schedule for</label><input class="form-input" type="datetime-local" id="c-time"></div>
+            <button class="btn btn--primary" id="btn-schedule">📅 Schedule</button>
+            <button class="btn btn--outline" id="btn-post-now">Open Facebook</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT HUB -->
+    <section class="tab-content" id="tab-content">
+      <div class="page-header"><h1 class="page-header__title">Content Hub</h1><p class="page-header__desc">Quick-generate custom content for different marketing needs</p></div>
+      <div class="card"><div class="card__header"><h2 class="card__title">Quick Generate</h2></div><div class="card__body">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px;">
+          <button class="btn btn--primary btn--block" id="btn-gen-just-sold">🎉 Just Sold</button>
+          <button class="btn btn--primary btn--block" id="btn-gen-market-tip">💡 Market Tip</button>
+          <button class="btn btn--primary btn--block" id="btn-gen-website">🌐 Website Promo</button>
+          <button class="btn btn--primary btn--block" id="btn-gen-review">⭐ Review Spotlight</button>
+          <button class="btn btn--primary btn--block" id="btn-gen-walkaround">🎥 Walkaround Script</button>
+        </div>
+        <div id="content-forms" style="display:none;margin-bottom:20px;padding:16px;background:var(--input);border-radius:var(--radius-sm);">
+          <div id="form-just-sold" class="content-form" style="display:none;">
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Select Vehicle (optional)</label>
+              <select class="form-input" id="form-vehicle-just-sold"></select>
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Customer Name (optional)</label>
+              <input class="form-input" id="form-customer-name" placeholder="e.g. Mike Johnson">
+            </div>
+            <button class="btn btn--primary" id="btn-submit-just-sold">Generate</button>
+            <button class="btn btn--outline btn-cancel-form">Cancel</button>
+          </div>
+          <div id="form-market-tip" class="content-form" style="display:none;">
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Tip Topic</label>
+              <input class="form-input" id="form-tip-topic" placeholder="e.g. Trade-In Timing">
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Tip Content</label>
+              <textarea class="form-input" id="form-tip-content" placeholder="Describe the tip..." style="min-height:80px;"></textarea>
+            </div>
+            <button class="btn btn--primary" id="btn-submit-market-tip">Generate</button>
+            <button class="btn btn--outline btn-cancel-form">Cancel</button>
+          </div>
+          <div id="form-review" class="content-form" style="display:none;">
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Reviewer Name</label>
+              <input class="form-input" id="form-reviewer-name" placeholder="e.g. Sarah M.">
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Review Text</label>
+              <textarea class="form-input" id="form-review-text" placeholder="Copy the review here..." style="min-height:80px;"></textarea>
+            </div>
+            <button class="btn btn--primary" id="btn-submit-review">Generate</button>
+            <button class="btn btn--outline btn-cancel-form">Cancel</button>
+          </div>
+          <div id="form-walkaround" class="content-form" style="display:none;">
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label">Vehicle to Feature</label>
+              <select class="form-input" id="form-vehicle-walkaround"></select>
+            </div>
+            <button class="btn btn--primary" id="btn-submit-walkaround">Generate Script</button>
+            <button class="btn btn--outline btn-cancel-form">Cancel</button>
+          </div>
+          <div id="form-website" class="content-form" style="display:none;">
+            <p style="color:var(--muted);font-size:12px;margin-bottom:14px;">This generates a post promoting your website. No additional info needed!</p>
+            <button class="btn btn--primary" id="btn-submit-website">Generate</button>
+            <button class="btn btn--outline btn-cancel-form">Cancel</button>
+          </div>
+        </div>
+      </div></div>
+
+      <div class="card"><div class="card__header"><h2 class="card__title">Preview & Action</h2><div class="card__actions"><button class="btn btn--sm" id="btn-content-copy" disabled>Copy</button><button class="btn btn--sm" id="btn-content-paste-fb" disabled>Paste to FB</button></div></div>
+        <div class="card__body">
+          <div id="content-preview" class="post-preview"><div class="empty-state"><div class="empty-state__icon">📝</div><div class="empty-state__text">Select a content type and fill in details, then click Generate</div></div></div>
+        </div>
+      </div>
+
+      <div class="card"><div class="card__header"><h2 class="card__title">Group Manager</h2></div><div class="card__body">
+        <p style="color:var(--muted);font-size:12px;margin-bottom:12px;">Save Facebook group URLs for quick access. One per line.</p>
+        <textarea class="form-input" id="group-urls" placeholder="https://www.facebook.com/groups/...\nhttps://www.facebook.com/groups/..." style="min-height:120px;margin-bottom:12px;"></textarea>
+        <button class="btn btn--primary" id="btn-save-groups" style="margin-right:8px;">Save Groups</button>
+        <button class="btn btn--outline" id="btn-load-groups">Load Saved Groups</button>
+        <div id="group-links" style="margin-top:14px;"></div>
+      </div></div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="tab-content" id="tab-schedule">
+      <div class="page-header"><h1 class="page-header__title">Post Schedule</h1><p class="page-header__desc">Manage scheduled and ready-to-post content</p></div>
+      <div class="card"><div class="card__header"><h2 class="card__title">Optimal Posting Slots</h2><div class="card__actions"><span class="badge badge--gold">Auto-Schedule</span></div></div><div class="card__body" id="slots"></div></div>
+      <div class="card"><div class="card__header"><h2 class="card__title">Queue</h2></div><div class="card__body" id="sched-list"><div class="empty-state"><div class="empty-state__icon">📅</div><div class="empty-state__text">Nothing scheduled yet</div></div></div></div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="tab-content" id="tab-analytics">
+      <div class="page-header"><h1 class="page-header__title">Analytics</h1><p class="page-header__desc">Track your Facebook marketing performance</p></div>
+      <div class="kpi-grid" id="kpi-analytics"></div>
+      <div class="card"><div class="card__header"><h2 class="card__title">Post Activity (14 days)</h2></div><div class="card__body"><canvas id="chart" height="220"></canvas></div></div>
+      <div class="card"><div class="card__header"><h2 class="card__title">Post History</h2></div><div class="card__body" id="history-list"><div class="empty-state"><div class="empty-state__icon">📜</div><div class="empty-state__text">No posts published yet</div></div></div></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="tab-content" id="tab-settings">
+      <div class="page-header"><h1 class="page-header__title">Settings</h1><p class="page-header__desc">Dealership info, personal contact, and preferences</p></div>
+
+      <!-- Personal Contact Info -->
+      <div class="card" style="border-color:rgba(50,168,102,.3);background:linear-gradient(135deg,rgba(50,168,102,.05),var(--card));">
+        <div class="card__header"><h2 class="card__title">Your Contact Info</h2><span class="badge badge--green">Added to posts & responses</span></div>
+        <div class="card__body">
+          <p style="color:var(--muted);font-size:12px;margin-bottom:12px;">This info gets inserted into your marketing posts and lead responses so people can reach you directly.</p>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" id="s-contact-name" placeholder="e.g. Jake at Newby"></div>
+            <div class="form-group"><label class="form-label">Your Title / Role</label><input class="form-input" id="s-contact-title" placeholder="e.g. Sales Manager"></div>
+            <div class="form-group"><label class="form-label">Your Direct Phone / Cell</label><input class="form-input" id="s-contact-phone" placeholder="e.g. 435-555-1234"></div>
+            <div class="form-group"><label class="form-label">Your Email (optional)</label><input class="form-input" id="s-contact-email" placeholder="e.g. jake@newbybuick.com"></div>
+          </div>
+          <p style="color:var(--dim);font-size:11px;margin-top:10px;">Use these in templates: <code style="color:var(--gold);background:var(--input);padding:2px 6px;border-radius:4px;">{contact_name}</code> <code style="color:var(--gold);background:var(--input);padding:2px 6px;border-radius:4px;">{contact_phone}</code> <code style="color:var(--gold);background:var(--input);padding:2px 6px;border-radius:4px;">{contact_title}</code> <code style="color:var(--gold);background:var(--input);padding:2px 6px;border-radius:4px;">{contact_email}</code></p>
+        </div>
+      </div>
+
+      <!-- Dealership Info -->
+      <div class="card"><div class="card__header"><h2 class="card__title">Dealership</h2></div><div class="card__body">
+        <div class="form-grid">
+          <div class="form-group form-group--wide"><label class="form-label">Name</label><input class="form-input" id="s-name" value="Newby Buick GMC"></div>
+          <div class="form-group form-group--wide"><label class="form-label">Website</label><input class="form-input" id="s-web" value="https://www.newbybuick.com"></div>
+          <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="s-phone" value="435-673-1100"></div>
+          <div class="form-group"><label class="form-label">Address</label><input class="form-input" id="s-addr" value="1629 S Convention Center Dr, St. George, UT 84790"></div>
+        </div>
+      </div></div>
+
+      <!-- AI / OpenAI Settings -->
+      <div class="card" style="border-color:rgba(59,130,246,.3);background:linear-gradient(135deg,rgba(59,130,246,.05),var(--card));">
+        <div class="card__header"><h2 class="card__title">AI Post Generation</h2><span class="badge" id="ai-key-badge">Not configured</span></div>
+        <div class="card__body">
+          <p style="color:var(--muted);font-size:12px;margin-bottom:12px;">Enter your OpenAI API key to enable AI-generated custom post descriptions. Uses GPT-4o-mini (~$0.001 per post). Your key is stored locally and never leaves your browser.</p>
+          <div class="form-group form-group--wide" style="margin-bottom:10px;">
+            <label class="form-label">OpenAI API Key</label>
+            <input class="form-input" id="s-openai-key" type="password" placeholder="sk-..." autocomplete="off">
+          </div>
+          <div class="form-group form-group--wide">
+            <label class="form-label">Preferred Model</label>
+            <select class="form-input" id="s-openai-model">
+              <option value="gpt-4o-mini">GPT-4o-mini (cheapest, fast, great quality)</option>
+              <option value="gpt-4o">GPT-4o (best quality, ~10x cost)</option>
+              <option value="gpt-3.5-turbo">GPT-3.5 Turbo (legacy fallback)</option>
+            </select>
+          </div>
+          <button class="btn btn--sm btn--outline" id="btn-test-ai" style="margin-top:10px;">🧪 Test Connection</button>
+          <span id="ai-test-result" style="font-size:11px;margin-left:10px;"></span>
+        </div>
+      </div>
+      <div class="card"><div class="card__header"><h2 class="card__title">Post Templates</h2></div><div class="card__body" id="tmpl-list"></div></div>
+      <button class="btn btn--primary btn--lg" id="btn-save" style="margin-top:8px">Save All Settings</button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
